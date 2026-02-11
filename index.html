@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:2000/style">
+</head>
+
+<body>
+    <h1>WELCOME TO HOME</h1>
+
+    <div id="post"></div>
+
+    <img src="http://localhost:2000/image" alt="">
+
+
+    <script>
+        let post = document.getElementById("post")
+
+
+        fetch('http://localhost:2000/file').then((res) => {
+            return res.json()
+        }).then((data) => {
+            console.log(data);
+            for (let i = 0; i < data.length; i++) {
+
+
+
+                let details = document.createElement("div")
+            
+                let name = document.createElement("h3")
+                let age = document.createElement("p")
+                name.innerText =  `Name: ${data[i].name}`
+                age.innerText = `Age: ${data[i].age}`
+
+                details.append(name);
+                details.append(age);
+                post.append(details)
+            }
+        })
+
+
+    </script>
+</body>
+
+</html>
